@@ -65,7 +65,7 @@ psycopg[binary]==3.3.9
     # via -r requirements.in
 psycopg-binary==3.3.9
     # via psycopg
-pwdlib[argon2]==0.3.1
+pwdlib[argon2]==0.4.2
     # via -r requirements.in
 pycparser==3.0
     # via cffi
