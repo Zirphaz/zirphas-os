@@ -14,7 +14,7 @@ from sqlalchemy.pool import StaticPool
 from app.api.v1.endpoints import auth, users
 from app.core.config import get_settings
 from app.core.login_throttle import LoginThrottle, login_throttle
-from app.core.security import create_access_token, hash_password
+from app.core.security import create_access_token, hash_password, verify_password
 from app.core.security_log import account_fingerprint
 from app.db import get_db
 from app.models import User
@@ -77,6 +77,13 @@ def test_login_rejects_unknown_and_wrong_password_without_exposing_account(auth_
     assert all(response.status_code == 401 for response in responses)
     assert responses[0].json() == responses[1].json()
     assert responses[0].headers["www-authenticate"] == "Bearer"
+
+
+@pytest.mark.parametrize("damage", [lambda h: h[:-20], lambda h: h[:40], lambda h: "not-a-hash", lambda h: ""])
+def test_corrupted_password_hash_rejects_login(damage):
+    stored = hash_password(PASSWORD)
+    assert verify_password(PASSWORD, stored) is True
+    assert verify_password(PASSWORD, damage(stored)) is False
 
 
 def test_employee_management_requires_admin_and_omits_password_hash(auth_context):
