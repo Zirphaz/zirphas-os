@@ -78,6 +78,8 @@ jobs:
       - name: Static security analysis (bandit)
         run: bandit -r app -ll
       - name: Dependency vulnerability audit (pip-audit)
+        # CVE-2026-137940 (Pillow) has no fixed release yet. It needs ImageMath, which this application
+        # never uses. Remove the exception when Pillow publishes a fix.
         run: |
-          pip-audit -r requirements.txt
-          pip-audit -r requirements-dev.txt
+          pip-audit --ignore-vuln CVE-2026-137940 -r requirements.txt
+          pip-audit --ignore-vuln CVE-2026-137940 -r requirements-dev.txt

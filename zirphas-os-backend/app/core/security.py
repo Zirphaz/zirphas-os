@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 
 import jwt
 from pwdlib import PasswordHash
-from pwdlib.exceptions import UnknownHashError
+from pwdlib.exceptions import HashVerificationError, UnknownHashError
 
 from app.core.config import get_settings
 from app.models.enums import Role
@@ -24,7 +24,8 @@ def hash_password(password: str) -> str:
 def verify_password(password: str, password_hash: str) -> bool:
     try:
         return password_hasher.verify(password, password_hash)
-    except (ValueError, UnknownHashError):
+    except (ValueError, UnknownHashError, HashVerificationError):
+        # A corrupted stored hash must reject the login, not turn it into a server error.
         return False
 
 
