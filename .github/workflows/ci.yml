@@ -87,5 +87,5 @@ jobs:
         # An update that drops the platform markers would require uvloop, which has no Windows version.
         run: |
           for file in requirements.txt requirements-dev.txt; do
-            uv pip compile --quiet "$file" --python-platform windows --python-version 3.12 --only-binary :all: --output-file /dev/null
+            uv pip compile --quiet "$file" --python-platform windows --python-version 3.12 --only-binary :all: > /dev/null
           done
