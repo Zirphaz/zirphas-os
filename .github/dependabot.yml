@@ -1,7 +1,8 @@
 version: 2
 updates:
   # One grouped pull request per ecosystem: separate ones edit neighboring lines and conflict.
-  - package-ecosystem: pip
+  # "uv" because the lockfiles come from "uv pip compile"; "pip" drops their platform markers.
+  - package-ecosystem: uv
     directory: /zirphas-os-backend
     schedule:
       interval: weekly
